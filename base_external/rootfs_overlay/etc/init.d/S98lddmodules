@@ -1,0 +1,40 @@
+#!/bin/sh
+
+HELPER_SCRIPT_DIR=/etc/init.d
+
+case "$1" in
+    start)
+        echo "Loading modules"
+        $HELPER_SCRIPT_DIR/scull_load
+        $HELPER_SCRIPT_DIR/module_load faulty
+        $HELPER_SCRIPT_DIR/module_load complete
+        $HELPER_SCRIPT_DIR/module_load jiq
+        $HELPER_SCRIPT_DIR/module_load jit
+        $HELPER_SCRIPT_DIR/module_load kdataalign
+        $HELPER_SCRIPT_DIR/module_load kdatasize
+        $HELPER_SCRIPT_DIR/module_load seq
+        $HELPER_SCRIPT_DIR/module_load silly
+        $HELPER_SCRIPT_DIR/module_load sleepy
+        modprobe hello
+        ;;
+    stop)
+        echo "Unloading modules"
+        modprobe -r hello
+        $HELPER_SCRIPT_DIR/module_unload sleepy
+        $HELPER_SCRIPT_DIR/module_unload silly
+        $HELPER_SCRIPT_DIR/module_unload seq
+        $HELPER_SCRIPT_DIR/module_unload kdatasize
+        $HELPER_SCRIPT_DIR/module_unload kdataalign
+        $HELPER_SCRIPT_DIR/module_unload jit
+        $HELPER_SCRIPT_DIR/module_unload jiq
+        $HELPER_SCRIPT_DIR/module_unload complete
+        $HELPER_SCRIPT_DIR/module_unload faulty
+        $HELPER_SCRIPT_DIR/module_unload scull_unload
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+    exit 1
+esac
+
+exit 0
+
