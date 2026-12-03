@@ -15,11 +15,13 @@ case "$1" in
         $HELPER_SCRIPT_DIR/module_load seq
         $HELPER_SCRIPT_DIR/module_load silly
         $HELPER_SCRIPT_DIR/module_load sleepy
+        $HELPER_SCRIPT_DIR/module_load aesdchar
         modprobe hello
         ;;
     stop)
         echo "Unloading modules"
         modprobe -r hello
+        $HELPER_SCRIPT_DIR/module_unload aesdchar
         $HELPER_SCRIPT_DIR/module_unload sleepy
         $HELPER_SCRIPT_DIR/module_unload silly
         $HELPER_SCRIPT_DIR/module_unload seq

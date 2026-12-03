@@ -5,7 +5,7 @@
 #
 ##############################################################
 
-AESD_ASSIGNMENTS_VERSION = '85147e3189b5887faf74904a9e18b085acff736b'
+AESD_ASSIGNMENTS_VERSION = '53a185fa8d8becc974568e0e963808a32a1b7e23'
 # Note: Be sure to reference the *ssh* repository URL here (not https) to work properly
 # with ssh keys and the automated build/test system.
 # Your site should start with git@github.com:
